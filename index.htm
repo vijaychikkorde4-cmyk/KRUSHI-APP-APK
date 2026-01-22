@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="pageTitle">Shree Padmavathi Krushi Aushadi Kendra</title>
+
+<style>
+:root{
+  --green:#2e7d32;
+  --blue:#1565c0;
+}
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+body{background:#000;color:#fff;line-height:1.6}
+
+/* HEADER */
+header{
+  height:100vh;
+  background:url("https://images.unsplash.com/photo-1501004318641-b39e6451bec6") center/cover no-repeat;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.header-overlay{
+  background:rgba(0,0,0,0.65);
+  width:100%;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+}
+header h1{
+  font-size:38px;
+  margin-bottom:10px;
+}
+header p{font-size:18px}
+
+/* LANGUAGE BUTTONS */
+.lang-btns{margin-top:20px}
+.lang-btns button{
+  padding:8px 18px;
+  margin:5px;
+  border:none;
+  border-radius:20px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* HERO BUTTONS */
+.hero-btns{margin-top:25px}
+.btn{
+  display:inline-block;
+  margin:8px;
+  padding:14px 24px;
+  border-radius:30px;
+  text-decoration:none;
+  color:#fff;
+  font-weight:bold;
+}
+.whatsapp{background:#25d366}
+.call{background:var(--blue)}
+.instagram{background:#e1306c}
+
+/* SECTIONS */
+.section{background-size:cover;background-position:center}
+.overlay{
+  background:rgba(0,0,0,0.65);
+  padding:70px 20px;
+  text-align:center;
+}
+
+.about{background-image:url("https://images.unsplash.com/photo-1523348837708-15d4a09cfac2")}
+.products{background-image:url("https://images.unsplash.com/photo-1500595046743-cd271d694d30")}
+.contact{background-image:url("https://images.unsplash.com/photo-1560493676-04071c5f467b")}
+
+.cards{
+  max-width:1100px;
+  margin:30px auto 0;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:20px;
+}
+.card{
+  background:rgba(255,255,255,0.12);
+  padding:22px;
+  border-radius:16px;
+  backdrop-filter:blur(6px);
+}
+
+/* MAP */
+.map iframe{
+  width:100%;
+  height:350px;
+  border-radius:15px;
+  border:0;
+  margin-top:20px;
+}
+
+/* FOOTER */
+footer{
+  background:#000;
+  text-align:center;
+  padding:20px;
+  font-size:14px;
+}
+
+/* STICKY */
+.sticky{
+  position:fixed;
+  bottom:15px;
+  right:15px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.sticky a{
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  text-decoration:none;
+  font-size:22px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-overlay">
+    <h1 id="mainTitle"></h1>
+    <p id="subtitle"></p>
+
+    <div class="lang-btns">
+      <button onclick="setLang('en')">English</button>
+      <button onclick="setLang('kn')">ಕನ್ನಡ</button>
+      <button onclick="setLang('hi')">हिंदी</button>
+    </div>
+
+    <div class="hero-btns">
+      <a class="btn whatsapp" href="https://wa.me/918550047165">WhatsApp</a>
+      <a class="btn call" href="tel:+918550047165">Call</a>
+      <a class="btn instagram" href="https://www.instagram.com/shri_padmavati_krushi_kendra">Instagram</a>
+    </div>
+  </div>
+</header>
+
+<section class="section about">
+  <div class="overlay">
+    <h2 id="aboutTitle"></h2>
+    <p id="aboutText"></p>
+  </div>
+</section>
+
+<section class="section products">
+  <div class="overlay">
+    <h2 id="productTitle"></h2>
+    <div class="cards">
+      <div class="card" id="p1"></div>
+      <div class="card" id="p2"></div>
+      <div class="card" id="p3"></div>
+      <div class="card" id="p4"></div>
+      <div class="card" id="p5"></div>
+      <div class="card" id="p6"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section contact">
+  <div class="overlay">
+    <h2 id="contactTitle"></h2>
+    <p id="address"></p>
+    <div class="map">
+      <iframe src="https://www.google.com/maps?q=NH+4+Service+Road+Gandhinagar+MK+Hubli&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer id="footerText"></footer>
+
+<div class="sticky">
+  <a class="whatsapp" href="https://wa.me/918550047165">🟢</a>
+  <a class="call" href="tel:+918550047165">📞</a>
+</div>
+
+<script>
+const content={
+en:{
+ pageTitle:"Shree Padmavathi Krushi Aushadi Kendra | Agriculture Store",
+ mainTitle:"SHREE PADMAVATHI KRUSHI AUSHADI KENDRA",
+ subtitle:"Trusted Agricultural Solutions for Farmers",
+ aboutTitle:"About Us",
+ aboutText:"Shree Padmavathi Krushi Aushadi Kendra is a trusted agriculture shop in M K Hubli.",
+ productTitle:"Our Products & Services",
+ p1:"Seeds (Hybrid & Traditional)",
+ p2:"Fertilizers & Nutrients",
+ p3:"Pesticides & Insecticides",
+ p4:"Fungicides & Crop Medicines",
+ p5:"Plant Growth Promoters",
+ p6:"Crop Guidance & Farmer Support",
+ contactTitle:"Contact & Location",
+ address:"NH-4 Service Road, Gandhinagar, M K Hubli, Karnataka – 591118",
+ footerText:"© 2026 Shree Padmavathi Krushi Aushadi Kendra | All Rights Reserved"
+},
+kn:{
+ pageTitle:"ಶ್ರೀ ಪದ್ಮಾವತಿ ಕೃಷಿ ಔಷಧಿ ಕೇಂದ್ರ | ಕೃಷಿ ಅಂಗಡಿ",
+ mainTitle:"ಶ್ರೀ ಪದ್ಮಾವತಿ ಕೃಷಿ ಔಷಧಿ ಕೇಂದ್ರ",
+ subtitle:"ರೈತರಿಗೆ ನಂಬಿಗಸ್ಥ ಕೃಷಿ ಪರಿಹಾರಗಳು",
+ aboutTitle:"ನಮ್ಮ ಬಗ್ಗೆ",
+ aboutText:"ಶ್ರೀ ಪದ್ಮಾವತಿ ಕೃಷಿ ಔಷಧಿ ಕೇಂದ್ರವು ಎಂ ಕೆ ಹುಬ್ಬಳ್ಳಿಯಲ್ಲಿರುವ ವಿಶ್ವಾಸಾರ್ಹ ಕೃಷಿ ಅಂಗಡಿ.",
+ productTitle:"ನಮ್ಮ ಉತ್ಪನ್ನಗಳು ಮತ್ತು ಸೇವೆಗಳು",
+ p1:"ಬೀಜಗಳು (ಹೈಬ್ರಿಡ್ ಮತ್ತು ಪರಂಪರাগত)",
+ p2:"ಗೊಬ್ಬರಗಳು ಮತ್ತು ಪೋಷಕಾಂಶಗಳು",
+ p3:"ಕೀಟನಾಶಕಗಳು",
+ p4:"ಶಿಲೀಂಧ್ರನಾಶಕಗಳು ಮತ್ತು ಬೆಳೆ ಔಷಧಿಗಳು",
+ p5:"ಸಸ್ಯ ಬೆಳವಣಿಗೆ ಉತ್ತೇಜಕಗಳು",
+ p6:"ಬೆಳೆ ಮಾರ್ಗದರ್ಶನ ಮತ್ತು ರೈತ ಸಹಾಯ",
+ contactTitle:"ಸಂಪರ್ಕ ಮತ್ತು ಸ್ಥಳ",
+ address:"ಎನ್‌ಎಚ್-4 ಸರ್ವಿಸ್ ರಸ್ತೆ, ಗಾಂಧಿನಗರ, ಎಂ ಕೆ ಹುಬ್ಬಳ್ಳಿ, ಕರ್ನಾಟಕ – 591118",
+ footerText:"© 2026 ಶ್ರೀ ಪದ್ಮಾವತಿ ಕೃಷಿ ಔಷಧಿ ಕೇಂದ್ರ"
+},
+hi:{
+ pageTitle:"श्री पद्मावती कृषि औषधि केंद्र | कृषि स्टोर",
+ mainTitle:"श्री पद्मावती कृषि औषधि केंद्र",
+ subtitle:"किसानों के लिए भरोसेमंद कृषि समाधान",
+ aboutTitle:"हमारे बारे में",
+ aboutText:"श्री पद्मावती कृषि औषधि केंद्र एम के हुबली में स्थित एक विश्वसनीय कृषि दुकान है।",
+ productTitle:"हमारे उत्पाद और सेवाएं",
+ p1:"बीज (हाइब्रिड और पारंपरिक)",
+ p2:"उर्वरक और पोषक तत्व",
+ p3:"कीटनाशक",
+ p4:"फफूंदनाशक और फसल दवाएं",
+ p5:"पौधों की वृद्धि बढ़ाने वाले",
+ p6:"फसल मार्गदर्शन और किसान सहायता",
+ contactTitle:"संपर्क और स्थान",
+ address:"एनएच-4 सर्विस रोड, गांधी नगर, एम के हुबली, कर्नाटक – 591118",
+ footerText:"© 2026 श्री पद्मावती कृषि औषधि केंद्र"
+}
+};
+
+function setLang(lang){
+ document.title = content[lang].pageTitle;
+ for(let id in content[lang]){
+   if(document.getElementById(id)){
+     document.getElementById(id).innerText = content[lang][id];
+   }
+ }
+}
+setLang('en');
+</script>
+
+</body>
+</html>
